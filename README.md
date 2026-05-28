@@ -2,22 +2,29 @@
 
 A modern Rental Management System built with PHP MVC architecture for managing properties, bookings, hosts, users, payments, and reviews.
 
-## Features
+# Current Features
 
 * Admin Dashboard
-* Property Management
+* Property Management System
 * Booking Management
-* Host Approval System
+* Booking Availability Calendar
 * User Management
-* Payment Tracking
+* Host Approval System
+* Role-based Access Control
+* Property Image Upload
+* Property Wishlist
+* Property Location Maps
+* Real-time Chat System
 * Review Management
+* Payment Tracking
 * MVC Architecture
-* Responsive UI
-* Bootstrap 5 Integration
+* Responsive Admin Panel
+* Bootstrap 5 UI
+* Environment-based Configuration
 * Email Notification System
-* Environment Configuration Support
-
----
+* MySQL Database Integration
+* Modular Folder Structure
+* Separate Admin / User / Host Panels
 
 # Project Structure
 
@@ -226,14 +233,13 @@ These files should remain inside `.gitignore`.
 
 # Future Improvements
 
-* Authentication System
-* Role-based Access Control
-* REST API
-* Property Image Upload
-* Real-time Notifications
 * Payment Gateway Integration
-* Booking Calendar
 * Advanced Search Filters
+* Admin Analytics Dashboard
+* REST API Integration
+* Multi-language Support
+* Push Notifications
+
 
 ---
 
