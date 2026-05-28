@@ -1,115 +1,151 @@
-# Real Spaces MVC Admin Panel
+# Real Spaces Rental Management System (MVC)
 
-This project reorganizes the generated Real Spaces admin UI into a clean PHP-ready MVC structure while preserving the luxury real estate visual style.
+A modern Rental Management System built with PHP MVC architecture for managing properties, bookings, hosts, users, payments, and reviews.
 
-## Structure
+## Features
 
-- `public/` - browser entry point and shared assets
-- `routes/` - routing layer
-- `app/controllers/` - request controllers
-- `app/models/` - data/menu models, ready for future MySQL integration
-- `app/views/layouts/` - shared page shells
-- `app/views/components/` - reusable sidebar/navbar components
-- `app/views/admin/` - admin-only page views
-- `app/views/user/` and `app/views/host/` - separate module placeholders
-- `config/` - backend configuration
-- `database/` - future SQL/schema files
+* Admin Dashboard
+* Property Management
+* Booking Management
+* Host Approval System
+* User Management
+* Payment Tracking
+* Review Management
+* MVC Architecture
+* Responsive UI
+* Bootstrap 5 Integration
+* Email Notification System
+* Environment Configuration Support
 
-## Admin Pages
+---
 
-- Dashboard: `index.php?module=admin&page=dashboard`
-- Properties: `index.php?module=admin&page=properties`
-- Bookings: `index.php?module=admin&page=bookings`
-- Users: `index.php?module=admin&page=users`
-- Payments: `index.php?module=admin&page=payments`
-- Reviews: `index.php?module=admin&page=reviews`
-- Settings: `index.php?module=admin&page=settings`
+# Project Structure
 
-## Run Locally
+```bash
+project-root/
+│
+├── app/
+│   ├── controllers/
+│   ├── models/
+│   ├── views/
+│   │   ├── admin/
+│   │   ├── host/
+│   │   ├── user/
+│   │   ├── layouts/
+│   │   └── components/
+│
+├── config/
+├── database/
+├── public/
+├── routes/
+├── docs/
+│   └── screenshots/
+├── vendor/
+└── .env.example
+```
 
-From the project root:
+---
+
+# Tech Stack
+
+* PHP
+* MySQL
+* MVC Architecture
+* Bootstrap 5
+* JavaScript
+* PHPMailer
+
+---
+
+# Admin Pages
+
+| Module                | URL                                      |
+| --------------------- | ---------------------------------------- |
+| Dashboard             | `index.php?module=admin&page=dashboard`  |
+| Properties            | `index.php?module=admin&page=properties` |
+| Bookings              | `index.php?module=admin&page=bookings`   |
+| Users / Host Approval | `index.php?module=admin&page=users`      |
+| Payments              | `index.php?module=admin&page=payments`   |
+| Reviews               | `index.php?module=admin&page=reviews`    |
+| Settings              | `index.php?module=admin&page=settings`   |
+
+---
+
+# Local Installation
+
+## Clone Repository
+
+```bash
+git clone https://github.com/priyankabisht825/Rental-Management-System-MVC-.git
+```
+
+## Move to Project Folder
+
+```bash
+cd Rental-Management-System-MVC-
+```
+
+## Install Dependencies
+
+```bash
+composer install
+```
+
+## Setup Environment File
 
 ```bash
 copy .env.example .env
-composer install
-php -S localhost:8000 -t public
 ```
 
-Then open:
+## Configure Database
 
-```
-http://localhost:8000/index.php?module=admin&page=dashboard
-```
+Update `.env` file:
 
-## Notes
-
-The generated pages were Tailwind-based, so the shared layout keeps Tailwind design tokens to avoid redesigning the UI. Bootstrap 5 is included in the layout for compatibility with the requested stack and future components.
-
-## Environment Setup
-
-This project uses `.env` for local credentials. Keep `.env` private and commit only `.env.example`.
-
-Required values:
-
-```bash
+```env
 DB_HOST=localhost
 DB_USER=root
-DB_PASS=your-db-password
+DB_PASS=
 DB_NAME=rental_system1
 ```
 
-## Screenshots
+---
 
-Add project screenshots manually in:
+# Database Setup
 
-```bash
-docs/screenshots/
+1. Open phpMyAdmin
+2. Create a database:
+
+```sql
+CREATE DATABASE rental_system1;
 ```
 
-Current screenshot names:
+3. Import:
 
 ```bash
-docs/screenshots/dashboard.png
-docs/screenshots/properties.png
-docs/screenshots/bookings.png
-docs/screenshots/users.png
-docs/screenshots/payments.png
-docs/screenshots/reviews.png
-docs/screenshots/settings.png
+database/database.sql
 ```
 
-Replace any file with your own screenshot using the same name. Then reference them in this README like:
+---
 
-```md
-![Admin Properties](docs/screenshots/properties.png)
-```
-
-## GitHub Upload
+# Run Project
 
 ```bash
-git init
-git add .
-git commit -m "Initial commit"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
-git push -u origin main
+php -S localhost:8000 -t public
 ```
 
-Do not commit `.env`, `vendor/`, log files, or uploaded user files. They are ignored by `.gitignore`.
-
-## Host Approval Email
-
-The Users page is now a Host Approval page. It lists host users first, then opens a full detail panel through the View button. Approve and Reject update `users.host_status` and try to send an email.
-
-Install PHPMailer once from the project root:
+Open in browser:
 
 ```bash
-composer install
+http://localhost:8000/index.php?module=admin&page=dashboard
 ```
 
-Set SMTP values in your environment before running PHP:
+---
 
-```bash
+# Email Configuration
+
+Set SMTP credentials in `.env`:
+
+```env
 MAIL_HOST=smtp.gmail.com
 MAIL_PORT=587
 MAIL_USERNAME=your-email@gmail.com
@@ -117,4 +153,95 @@ MAIL_PASSWORD=your-app-password
 MAIL_FROM=your-email@gmail.com
 ```
 
-If PHPMailer is not installed, the app falls back to PHP `mail()`, which usually needs mail settings in `php.ini`.
+The application uses PHPMailer for sending:
+
+* Host approval emails
+* Rejection emails
+* Notification emails
+
+---
+
+# Host Approval System
+
+The Users module works as a Host Approval Management system.
+
+Features:
+
+* View complete host details
+* Approve hosts
+* Reject hosts
+* Email notifications
+* Host status management
+
+Database field used:
+
+```sql
+users.host_status
+```
+
+---
+
+# Screenshots
+
+## Dashboard
+
+![Dashboard](docs/screenshots/dashboard.png)
+
+## Properties
+
+![Properties](docs/screenshots/properties.png)
+
+## Bookings
+
+![Bookings](docs/screenshots/bookings.png)
+
+## Users
+
+![Users](docs/screenshots/users.png)
+
+## Payments
+
+![Payments](docs/screenshots/payments.png)
+
+## Reviews
+
+![Reviews](docs/screenshots/reviews.png)
+
+---
+
+# Security Notes
+
+Do NOT upload:
+
+* `.env`
+* `vendor/`
+* `node_modules/`
+* uploaded files
+* logs
+* cache files
+
+These files should remain inside `.gitignore`.
+
+---
+
+# Future Improvements
+
+* Authentication System
+* Role-based Access Control
+* REST API
+* Property Image Upload
+* Real-time Notifications
+* Payment Gateway Integration
+* Booking Calendar
+* Advanced Search Filters
+
+---
+
+# Author
+
+Priyanka Bisht
+
+GitHub:
+https://github.com/priyankabisht825
+
+---
