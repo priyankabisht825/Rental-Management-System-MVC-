@@ -1,0 +1,12 @@
+Options -Indexes
+RewriteEngine On
+
+# Expose the public directory as the web root.
+RewriteRule ^$ public/index.php [L]
+RewriteRule ^(index\.php|admin\.php|chat_ajax\.php)$ public/$1 [L,QSA]
+
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+RewriteRule ^(.*)$ public/$1 [L,QSA]
